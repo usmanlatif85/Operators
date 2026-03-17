@@ -1,81 +1,66 @@
- const apikey = "";
- const apiurl = "";
+var abd234="usman";
+var cdf23=`123 ${abd234}`;
+console.log(abd234);
+// Javascript Operators
+//Arithmetic Operator
+//+,-,*,/,%,++,--
+//Assignment Operator
+// +=,-=,*=,/=,%=,
+//Comperision Operator
+// ==,===,!==,!===,>,<,>=,<=
+//Logical Operator
+// &&,||,!
+// AND,OR,NOT
+var a=10;
+var b=20;
+ a-=10
 
-const searchbox = document.querySelector(".search input");
-const searchbtn = document.querySelector(".search button");
-const weatherIcon = document.querySelector(".Weather-icon");
-const weatherSection = document.querySelector(".Weather");
-const errorSection = document.querySelector(".error");
+console.log(a)
+var ab=29;
+var cd=10;
+var f=ab<cd;
+console.log(f);
+var x=10;
+var y=20;
+var result=!(2-x>5*2&&y<15%2||y==10&&y==20+10)
+console.log(result);
+var result1=!(2*2 !=5&&10<15%5-5||10>=10&&3+17<=20)
+//=!(4!=5&&10<0-5||10>=10&&3+17<=20)
+//=!(true&&false||true&&true)
+//=!(false||ture)
+//=!(true)
+//false
+console.log(result1);
+let ax = 10;
+let bx = 3;
 
-async function checkweather(city) {
-  if (!city) {
-    errorSection.style.display = "block";
-    errorSection.querySelector("p").textContent = "Please enter a city name.";
-    weatherSection.style.display = "none";
-    return;
-  }
-  try {
-    const response = await fetch(apiurl + encodeURIComponent(city) + `&appid=${apikey}`);
-    if (!response.ok) {
-      errorSection.style.display = "block";
-      errorSection.querySelector("p").textContent = "City not found";
-      weatherSection.style.display = "none";
-      return;
-    }
-    const data = await response.json();
-    document.querySelector(".city").innerHTML = data.name;
-    document.querySelector(".temp").innerHTML = Math.round(data.main.temp) + "°C";
-    document.querySelector(".humidity").innerHTML = data.main.humidity + "%";
-    document.querySelector(".wind").innerHTML = data.wind.speed + " km/h";
+let result2 = ax % bx;
+console.log(result2);
 
-    
-    switch (data.weather[0].main) {
-      case "Clouds":
-        weatherIcon.src = "./assets/clouds.png";
-        break;
-      case "Clear":
-        weatherIcon.src = "./assets/clear.png";
-        break;
-      case "Rain":
-        weatherIcon.src = "./assets/rain.png";
-        break;
-      case "Drizzle":
-        weatherIcon.src = "./assets/drizzle.png";
-        break;
-      case "Mist":
-        weatherIcon.src = "./assets/mist.png";
-        break;
-      case "Snow":
-        weatherIcon.src = "./assets/snow.png";
-        break;
-      default:
-        weatherIcon.src = "./assets/clear.png";
-    }
+let xx = 5;
+let yy = "5";
 
-    weatherSection.style.display = "block";
-    errorSection.style.display = "none";
-  } catch (err) {
-    errorSection.style.display = "block";
-    errorSection.querySelector("p").textContent = "Error fetching weather data.";
-    weatherSection.style.display = "none";
-  }
-}
+console.log(xx == yy);
+console.log(xx === yy);
 
-searchbtn.addEventListener("click", () => {
-  checkweather(searchbox.value.trim());
-});
+let num = 8;
 
+num += 2;
+num *= 3;
 
-searchbox.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    checkweather(searchbox.value.trim());
-  }
-});
+console.log(num);
 
+let p = 7;
+let q = 2;
 
-  
+console.log(p > q && p < 10);
+let val = 0;
 
+console.log(val || "Hello");
+console.log(val && "World");
+let a1 = 0;
+let b1 = "JS";
 
-
-
-
+console.log(a1 || b1 && "Hello");
+var ter=10>5? "usman":404
+console.log(ter);
